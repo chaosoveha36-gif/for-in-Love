@@ -1,195 +1,98 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta
-      name="description"
-      content="A special question for someone special ❤️"
-    />
+<!DOCTYPE html>
+<html lang="km">
 
-    <title>For You ❤️</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>សារពិសេសសម្រាប់អ្នក ❤️</title>
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Khmer Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="style.css" />
-  </head>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-  <body>
-    <!-- =========================
-       BACKGROUND
-  ========================== -->
-    <div class="background">
-      <div class="gradient gradient-1"></div>
-      <div class="gradient gradient-2"></div>
-      <div class="gradient gradient-3"></div>
-      <div class="noise"></div>
+<body>
+
+    <!-- Background Video -->
+    <video class="background-video"
+        autoplay
+        muted
+        loop
+        playsinline>
+        <source src="Love.mp4" type="video/mp4">
+    </video>
+
+    <div class="background-overlay"></div>
+
+    <!-- Floating Hearts -->
+    <div class="hearts">
+        <span>❤️</span>
+        <span>💕</span>
+        <span>💗</span>
+        <span>💖</span>
+        <span>💘</span>
+        <span>❤️</span>
+        <span>💕</span>
     </div>
 
-    <!-- =========================
-       FLOATING HEARTS
-  ========================== -->
-    <div class="floating-hearts" aria-hidden="true">
-      <span>♡</span>
-      <span>♡</span>
-      <span>♡</span>
-      <span>♡</span>
-      <span>♡</span>
-      <span>♡</span>
-      <span>♡</span>
+    <!-- Loading Screen -->
+    <div id="preloader">
+        <div class="loader-heart">❤️</div>
+        <p>កំពុងរៀបចំសារពិសេស...</p>
     </div>
 
-    <!-- =========================
-       MAIN
-  ========================== -->
-    <main class="page">
-      <!-- =========================
-         QUESTION CARD
-    ========================== -->
-      <section class="card question-card" aria-label="Love question">
-        <div class="top-badge">
-          <span class="badge-dot"></span>
-          Something special for you
-        </div>
+    <!-- Main Content -->
+    <main class="container">
 
-        <!-- VIDEO -->
-        <div class="media">
-          <div class="media-glow"></div>
+        <section class="love-card">
 
-          <video
-            class="main-video"
-            src="cat_love.mp4"
-            autoplay
-            muted
-            loop
-            preload="auto"
-          ></video>
-        </div>
+            <div class="top-icon">💗</div>
 
-        <!-- HEART -->
-        <div class="heart-wrapper">
-          <span class="heart">♥</span>
-        </div>
+            <p class="subtitle">
+                ✨ សារពិសេសសម្រាប់មនុស្សម្នាក់ ✨
+            </p>
 
-        <p class="eyebrow">A little question for you</p>
+            <h1 id="title">
+                តើអ្នកព្រមទទួលសារពិសេសពីខ្ញុំទេ?
+            </h1>
 
-        <h1>Do you love me?</h1>
+            <p id="desc">
+                អ្នកគឺជាមនុស្សពិសេសម្នាក់ ❤️
+            </p>
 
-        <h2>I Love You ❤️</h2>
+            <div class="button-area">
 
-        <p class="description">
-          There is only one question...
-          <br />
-          but your answer means a lot.
-        </p>
+                <button id="yes" class="btn btn-yes">
+                    ព្រមហើយ 💗
+                </button>
 
-        <!-- BUTTONS -->
-        <div class="actions">
-          <button class="button button-yes js-yes" type="button">
-            <span>Yes</span>
-            <span class="button-icon">♥</span>
-          </button>
+                <button id="no" class="btn btn-no">
+                    មិនទាន់ទេ 🙈
+                </button>
 
-          <button class="button button-no js-no" type="button">
-            <span>No</span>
-            <span class="button-icon">×</span>
-          </button>
-        </div>
+            </div>
 
-        <p class="hint">Choose wisely ✨</p>
+            <div class="footer">
+                Made with ❤️ | សារពីបេះដូង
+            </div>
 
-        <div class="tiny-hearts" aria-hidden="true">
-          <span>♡</span>
-          <span>♡</span>
-          <span>♡</span>
-        </div>
-      </section>
+        </section>
 
-      <!-- =========================
-         SUCCESS CARD
-    ========================== -->
-      <section class="card success-card" aria-label="Love result">
-        <div class="success-top">
-          <span>💗</span>
-          <span>YOU DID IT</span>
-          <span>💗</span>
-        </div>
-
-        <!-- VIDEO -->
-        <div class="media success-media">
-          <div class="media-glow success-glow"></div>
-
-          <video
-            class="result-video"
-            src="0822(1).mp4"
-            loop
-            preload="auto"
-          ></video>
-
-          <div class="video-sound">🔊</div>
-        </div>
-
-        <!-- HEART -->
-        <div class="success-heart-wrapper">
-          <span class="success-heart">♥</span>
-        </div>
-
-        <p class="eyebrow">I knew it...</p>
-
-        <h1>You said YES! 🫢</h1>
-
-        <p class="description">
-          You just made this moment
-          <br />
-          a little more special. ❤️
-        </p>
-
-        <div class="love-badge">
-          <span>♥</span>
-          Forever & Always
-          <span>♥</span>
-        </div>
-
-        <!-- BACK BUTTON -->
-        <button class="back-button js-back" type="button">
-          <span>↩</span>
-          Back
-        </button>
-
-        <p class="success-note">Made with a little bit of love ✨</p>
-      </section>
     </main>
 
-    <!-- =========================
-       LOADER
-  ========================== -->
-    <div class="loader" aria-hidden="true">
-      <div class="loader-content">
-        <div class="loader-heart">♥</div>
-
-        <div class="loader-ring"></div>
-
-        <p>Preparing something special...</p>
-
-        <span> Please wait ❤️ </span>
-      </div>
-    </div>
-
-    <!-- =========================
-       CLICK HEART EFFECT
-  ========================== -->
-    <div class="click-hearts" aria-hidden="true"></div>
-
-    <!-- JAVASCRIPT -->
+    <!-- JavaScript -->
     <script src="script.js"></script>
-  </body>
+
+</body>
 </html>
