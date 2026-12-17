@@ -1,741 +1,385 @@
-/* =========================================
-   ELEMENTS
-========================================= */
 
-const questionCard = document.querySelector(".question-card");
-const successCard = document.querySelector(".success-card");
-const loader = document.querySelector(".loader");
+/* ==============================
+   GENERAL
+============================== */
 
-const yesButton = document.querySelector(".js-yes");
-const noButton = document.querySelector(".js-no");
-const backButton = document.querySelector(".js-back");
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-const resultVideo = document.querySelector(".result-video");
-const clickHearts = document.querySelector(".click-hearts");
+body {
+    font-family: 'Kantumruy Pro', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #ffe4ec;
+}
 
+/* ==============================
+   BACKGROUND VIDEO
+============================== */
 
-/* =========================================
-   SETTINGS
-========================================= */
+.background-video {
+    position: fixed;
+    inset: 0;
 
-const noTexts = [
-  "No 😢",
-  "Are you sure? 🥺",
-  "Really? 😭",
-  "Think again 💔",
-  "Please? 🥹",
-  "One more chance ❤️",
-  "Try Yes 😏"
-];
+    width: 100%;
+    height: 100%;
 
-const successHearts = [
-  "❤️",
-  "💖",
-  "💕",
-  "💗",
-  "💓",
-  "💞",
-  "💘"
-];
+    object-fit: cover;
+    z-index: -3;
+}
 
-let noCount = 0;
-let loadingTimer = null;
-let isSuccess = false;
+.background-overlay {
+    position: fixed;
+    inset: 0;
 
+    background: linear-gradient(
+        135deg,
+        rgba(255, 71, 126, 0.72),
+        rgba(90, 20, 80, 0.55)
+    );
 
-/* =========================================
-   INITIAL STATE
-========================================= */
+    z-index: -2;
+}
 
-successCard.style.display = "none";
-loader.style.display = "none";
+/* ==============================
+   LOADING
+============================== */
 
-resultVideo.muted = false;
-resultVideo.volume = 1;
+#preloader {
+    position: fixed;
+    inset: 0;
 
+    background: linear-gradient(
+        135deg,
+        #ff477e,
+        #ff9bb8
+    );
 
-/* =========================================
-   NO BUTTON — DESKTOP
-========================================= */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 
-noButton.addEventListener("mouseenter", () => {
+    z-index: 9999;
 
-  if (!isSuccess && !noButton.disabled) {
-    moveNoButton();
-  }
+    transition: opacity .5s ease;
+}
 
-});
+#preloader p {
+    color: white;
+    margin-top: 15px;
+    font-size: 16px;
+}
 
+.loader-heart {
+    font-size: 55px;
+    animation: heartbeat 1s infinite;
+}
 
-/* =========================================
-   NO BUTTON — MOBILE
-========================================= */
+/* ==============================
+   MAIN CONTAINER
+============================== */
 
-noButton.addEventListener(
-  "touchstart",
-  (event) => {
+.container {
+    min-height: 100vh;
 
-    event.preventDefault();
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    if (!isSuccess && !noButton.disabled) {
-      moveNoButton();
+    padding: 20px;
+}
+
+/* ==============================
+   LOVE CARD
+============================== */
+
+.love-card {
+    width: 100%;
+    max-width: 750px;
+
+    padding: 50px 35px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, .90);
+
+    border: 1px solid rgba(255, 255, 255, .7);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 60px rgba(80, 0, 40, .25);
+
+    backdrop-filter: blur(15px);
+
+    animation: appear 1s ease;
+}
+
+/* ==============================
+   TITLE
+============================== */
+
+.top-icon {
+    font-size: 55px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.subtitle {
+    color: #e84375;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+#title {
+    font-family: 'Battambang', sans-serif;
+
+    font-size: 34px;
+    font-weight: 700;
+
+    color: #e84375;
+
+    line-height: 1.8;
+
+    margin: 25px 0 15px;
+}
+
+#desc {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #777;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.button-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
+    margin-top: 45px;
+
+    min-height: 65px;
+}
+
+.btn {
+    min-width: 145px;
+
+    padding: 13px 22px;
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: 'Kantumruy Pro', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all .3s ease;
+}
+
+.btn-yes {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #ff477e,
+        #ff85a2
+    );
+
+    box-shadow: 0 8px 20px rgba(255, 71, 126, .3);
+}
+
+.btn-yes:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(255, 71, 126, .4);
+}
+
+.btn-no {
+    color: #e84375;
+    background: #fff0f4;
+    border: 2px solid #ff9bb8;
+    position: fixed;
+    z-index: 20;
+}
+
+.btn-no:hover {
+    background: #ffe1e9;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+    margin-top: 55px;
+
+    color: #d88b9e;
+    font-size: 13px;
+}
+
+/* ==============================
+   FLOATING HEARTS
+============================== */
+
+.hearts span {
+    position: fixed;
+
+    bottom: -50px;
+
+    font-size: 25px;
+
+    opacity: .7;
+
+    animation: floatHeart 12s linear infinite;
+
+    z-index: -1;
+}
+
+.hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.hearts span:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.hearts span:nth-child(3) {
+    left: 40%;
+    animation-delay: 4s;
+}
+
+.hearts span:nth-child(4) {
+    left: 55%;
+    animation-delay: 1s;
+}
+
+.hearts span:nth-child(5) {
+    left: 70%;
+    animation-delay: 3s;
+}
+
+.hearts span:nth-child(6) {
+    left: 85%;
+    animation-delay: 5s;
+}
+
+.hearts span:nth-child(7) {
+    left: 95%;
+    animation-delay: 6s;
+}
+
+/* ==============================
+   SWEET ALERT
+============================== */
+
+.swal2-popup {
+    border-radius: 25px !important;
+    font-family: 'Kantumruy Pro', sans-serif !important;
+}
+
+.swal2-title {
+    font-family: 'Battambang', sans-serif !important;
+    color: #e84375 !important;
+}
+
+.swal2-html-container {
+    line-height: 1.9 !important;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
     }
 
-  },
-  {
-    passive: false
-  }
-);
-
-
-/* =========================================
-   NO BUTTON — CLICK
-========================================= */
-
-noButton.addEventListener("click", (event) => {
-
-  event.preventDefault();
-
-  if (!isSuccess) {
-    moveNoButton();
-  }
-
-});
-
-
-/* =========================================
-   MOVE NO BUTTON
-========================================= */
-
-function moveNoButton() {
-
-  noCount++;
-
-  /* Change text */
-  noButton.textContent =
-    noTexts[noCount % noTexts.length];
-
-
-  /* Make YES bigger */
-  const scale =
-    Math.min(
-      1 + noCount * 0.045,
-      1.3
-    );
-
-  yesButton.style.transform =
-    `scale(${scale})`;
-
-
-  /* Screen boundaries */
-  const padding = 15;
-
-  const maxX =
-    Math.max(
-      window.innerWidth -
-        noButton.offsetWidth -
-        padding,
-      padding
-    );
-
-  const maxY =
-    Math.max(
-      window.innerHeight -
-        noButton.offsetHeight -
-        padding,
-      padding
-    );
-
-
-  /* Random position */
-  const x =
-    Math.floor(
-      Math.random() * maxX
-    );
-
-  const y =
-    Math.floor(
-      Math.random() * maxY
-    );
-
-
-  /* Move button */
-  noButton.style.position = "fixed";
-
-  noButton.style.left = `${x}px`;
-  noButton.style.top = `${y}px`;
-
-
-  /* Random rotation */
-  const rotate =
-    Math.floor(
-      Math.random() * 24
-    ) - 12;
-
-  noButton.style.transform =
-    `rotate(${rotate}deg)`;
-
-
-  /* Little heart effect */
-  createClickHeart(
-    x + noButton.offsetWidth / 2,
-    y + noButton.offsetHeight / 2
-  );
+    50% {
+        transform: scale(1.2);
+    }
 }
 
-
-/* =========================================
-   YES BUTTON
-========================================= */
-
-yesButton.addEventListener(
-  "click",
-  handleYes
-);
-
-
-/* =========================================
-   YES FUNCTION
-========================================= */
-
-function handleYes() {
-
-  if (yesButton.disabled || isSuccess) {
-    return;
-  }
-
-
-  isSuccess = true;
-
-
-  /* Disable buttons */
-  yesButton.disabled = true;
-  noButton.disabled = true;
-
-
-  /* Create click effect */
-  createHeartBurst(
-    window.innerWidth / 2,
-    window.innerHeight / 2
-  );
-
-
-  /* Stop question video */
-  const questionVideo =
-    document.querySelector(".main-video");
-
-  if (questionVideo) {
-    questionVideo.pause();
-  }
-
-
-  /* Hide question */
-  questionCard.style.display = "none";
-
-
-  /* Show loader */
-  loader.style.display = "flex";
-
-
-  /* Prepare result video */
-  resultVideo.pause();
-
-  resultVideo.currentTime = 0;
-
-  resultVideo.muted = false;
-
-  resultVideo.volume = 1;
-
-
-  /* =======================================
-     START VIDEO
-  ======================================= */
-
-  startResultVideo();
-
-
-  /* =======================================
-     WAIT FOR LOADER
-  ======================================= */
-
-  clearTimeout(loadingTimer);
-
-  loadingTimer = setTimeout(() => {
-
-    /* Hide loader */
-    loader.style.display = "none";
-
-
-    /* Show success */
-    successCard.style.display = "block";
-
-
-    /* Force sound */
-    resultVideo.muted = false;
-    resultVideo.volume = 1;
-
-
-    /* Try playing again */
-    if (resultVideo.paused) {
-
-      startResultVideo();
-
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
     }
 
-
-    /* Celebration */
-    createHearts();
-
-  }, 1800);
-
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-
-/* =========================================
-   START RESULT VIDEO
-========================================= */
-
-function startResultVideo() {
-
-  resultVideo.muted = false;
-  resultVideo.volume = 1;
-
-
-  const playPromise =
-    resultVideo.play();
-
-
-  if (
-    playPromise !== undefined
-  ) {
-
-    playPromise
-      .then(() => {
-
-        console.log(
-          "❤️ Success video started with sound!"
-        );
-
-      })
-      .catch((error) => {
-
-        console.log(
-          "Video autoplay was blocked:",
-          error
-        );
-
-
-        /*
-          If browser blocks autoplay,
-          show native controls.
-        */
-
-        resultVideo.controls = true;
-
-      });
-
-  }
-
-}
-
-
-/* =========================================
-   BACK BUTTON
-========================================= */
-
-backButton.addEventListener(
-  "click",
-  handleBack
-);
-
-
-/* =========================================
-   BACK FUNCTION
-========================================= */
-
-function handleBack() {
-
-  /* Reset state */
-  isSuccess = false;
-
-
-  /* Stop loader timer */
-  clearTimeout(loadingTimer);
-
-
-  /* Hide loader */
-  loader.style.display = "none";
-
-
-  /* Stop result video */
-  resultVideo.pause();
-
-  resultVideo.currentTime = 0;
-
-
-  /* Reset video */
-  resultVideo.muted = false;
-  resultVideo.volume = 1;
-
-  resultVideo.controls = false;
-
-
-  /* Hide success */
-  successCard.style.display = "none";
-
-
-  /* Show question */
-  questionCard.style.display = "block";
-
-
-  /* Reset YES */
-  yesButton.disabled = false;
-
-  yesButton.style.transform =
-    "scale(1)";
-
-
-  /* Reset NO */
-  noButton.disabled = false;
-
-  noButton.textContent =
-    "No ×";
-
-  noButton.style.position = "";
-
-  noButton.style.left = "";
-
-  noButton.style.top = "";
-
-  noButton.style.transform = "";
-
-
-  /* Reset counter */
-  noCount = 0;
-
-
-  /* Remove success hearts */
-  document
-    .querySelectorAll(
-      ".success-heart-float"
-    )
-    .forEach((heart) => {
-
-      heart.remove();
-
-    });
-
-
-  /* Restart first video */
-  const questionVideo =
-    document.querySelector(".main-video");
-
-  if (questionVideo) {
-
-    questionVideo.currentTime = 0;
-
-    questionVideo.muted = true;
-
-    questionVideo.play().catch(() => {});
-
-  }
-
-}
-
-
-/* =========================================
-   CREATE FLOATING HEARTS
-========================================= */
-
-function createHearts() {
-
-  /* Remove old hearts */
-
-  document
-    .querySelectorAll(
-      ".success-heart-float"
-    )
-    .forEach((heart) => {
-
-      heart.remove();
-
-    });
-
-
-  /* Create hearts */
-
-  for (let i = 0; i < 40; i++) {
-
-    const heart =
-      document.createElement("div");
-
-
-    heart.className =
-      "success-heart-float";
-
-
-    /* Random heart */
-
-    heart.textContent =
-      successHearts[
-        Math.floor(
-          Math.random() *
-          successHearts.length
-        )
-      ];
-
-
-    /* Random position */
-
-    heart.style.left =
-      Math.random() * 100 + "vw";
-
-
-    /* Random size */
-
-    heart.style.fontSize =
-      `${16 + Math.random() * 27}px`;
-
-
-    /* Random speed */
-
-    heart.style.animationDuration =
-      `${2.5 + Math.random() * 3}s`;
-
-
-    /* Random delay */
-
-    heart.style.animationDelay =
-      `${Math.random() * 1.5}s`;
-
-
-    /* Add to body */
-
-    document.body.appendChild(
-      heart
-    );
-
-
-    /* Remove */
-
-    setTimeout(() => {
-
-      heart.remove();
-
-    }, 6500);
-
-  }
-
-}
-
-
-/* =========================================
-   HEART BURST
-========================================= */
-
-function createHeartBurst(x, y) {
-
-  const amount = 18;
-
-
-  for (let i = 0; i < amount; i++) {
-
-    const heart =
-      document.createElement("div");
-
-
-    heart.className =
-      "click-heart";
-
-
-    heart.textContent =
-      successHearts[
-        Math.floor(
-          Math.random() *
-          successHearts.length
-        )
-      ];
-
-
-    heart.style.left =
-      `${x}px`;
-
-    heart.style.top =
-      `${y}px`;
-
-
-    const angle =
-      Math.random() *
-      Math.PI *
-      2;
-
-    const distance =
-      80 +
-      Math.random() * 170;
-
-
-    const moveX =
-      Math.cos(angle) *
-      distance;
-
-    const moveY =
-      Math.sin(angle) *
-      distance;
-
-
-    heart.style.setProperty(
-      "--x",
-      `${moveX}px`
-    );
-
-    heart.style.setProperty(
-      "--y",
-      `${moveY}px`
-    );
-
-
-    clickHearts.appendChild(
-      heart
-    );
-
-
-    setTimeout(() => {
-
-      heart.remove();
-
-    }, 1100);
-
-  }
-
-}
-
-
-/* =========================================
-   SMALL CLICK HEART
-========================================= */
-
-function createClickHeart(x, y) {
-
-  const heart =
-    document.createElement("div");
-
-
-  heart.className =
-    "click-heart";
-
-
-  heart.textContent = "💗";
-
-
-  heart.style.left =
-    `${x}px`;
-
-  heart.style.top =
-    `${y}px`;
-
-
-  heart.style.setProperty(
-    "--x",
-    `${(Math.random() - .5) * 70}px`
-  );
-
-  heart.style.setProperty(
-    "--y",
-    `${-50 - Math.random() * 60}px`
-  );
-
-
-  clickHearts.appendChild(
-    heart
-  );
-
-
-  setTimeout(() => {
-
-    heart.remove();
-
-  }, 1100);
-
-}
-
-
-/* =========================================
-   WINDOW RESIZE
-========================================= */
-
-window.addEventListener(
-  "resize",
-  () => {
-
-    /*
-      Reset No button if it was
-      moved outside normal layout.
-    */
-
-    if (
-      noButton.style.position ===
-      "fixed"
-    ) {
-
-      noButton.style.position = "";
-
-      noButton.style.left = "";
-
-      noButton.style.top = "";
-
-      noButton.style.transform = "";
-
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
     }
 
-  }
-);
-
-
-/* =========================================
-   PREVENT VIDEO CONTEXT MENU
-========================================= */
-
-resultVideo.addEventListener(
-  "contextmenu",
-  (event) => {
-
-    event.preventDefault();
-
-  }
-);
-
-
-/* =========================================
-   VIDEO ERROR HANDLING
-========================================= */
-
-resultVideo.addEventListener(
-  "error",
-  () => {
-
-    console.error(
-      "❌ Could not load 0822(1).mp4"
-    );
-
-  }
-);
-
-
-/* =========================================
-   PAGE VISIBILITY
-========================================= */
-
-document.addEventListener(
-  "visibilitychange",
-  () => {
-
-    if (
-      document.hidden
-    ) {
-
-      resultVideo.pause();
-
+    20% {
+        opacity: .7;
     }
 
-  }
-);
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ==============================
+   RESPONSIVE MOBILE
+============================== */
+
+@media (max-width: 576px) {
+
+    .love-card {
+        padding: 35px 18px;
+        border-radius: 22px;
+    }
+
+    .top-icon {
+        font-size: 45px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    #title {
+        font-size: 23px;
+        line-height: 1.9;
+    }
+
+    #desc {
+        font-size: 15px;
+    }
+
+    .button-area {
+        gap: 15px;
+        margin-top: 35px;
+    }
+
+    .btn {
+        min-width: 115px;
+        padding: 11px 12px;
+        font-size: 14px;
+    }
+
+    .footer {
+        margin-top: 45px;
+    }
+}
