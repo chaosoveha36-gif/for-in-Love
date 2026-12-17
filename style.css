@@ -1,1029 +1,385 @@
-/* =========================================
-   RESET
-========================================= */
+
+/* ==============================
+   GENERAL
+============================== */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-/* =========================================
-   ROOT
-========================================= */
-
-:root {
-  --pink: #ff5c93;
-  --pink-light: #ff9fbe;
-  --pink-soft: #ffd9e6;
-
-  --purple: #9b7cff;
-  --purple-light: #c8baff;
-  --purple-soft: #e8e1ff;
-
-  --white: #ffffff;
-
-  --text: #33243b;
-  --muted: #776878;
-
-  --border: rgba(255, 255, 255, 0.75);
-
-  --shadow: 0 25px 70px rgba(84, 50, 100, 0.18);
-}
-
-/* =========================================
-   BODY
-========================================= */
-
-html {
-  min-height: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-
-  overflow-x: hidden;
-
-  font-family: "Kantumruy Pro", "Quicksand", sans-serif;
-
-  color: var(--text);
-
-  background: linear-gradient(135deg, #ffeaf2, #f4eaff 48%, #e8e2ff);
+    font-family: 'Kantumruy Pro', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #ffe4ec;
 }
 
-/* =========================================
-   BACKGROUND
-========================================= */
+/* ==============================
+   BACKGROUND VIDEO
+============================== */
 
-.background {
-  position: fixed;
+.background-video {
+    position: fixed;
+    inset: 0;
 
-  inset: 0;
+    width: 100%;
+    height: 100%;
 
-  overflow: hidden;
-
-  z-index: -10;
+    object-fit: cover;
+    z-index: -3;
 }
 
-.gradient {
-  position: absolute;
+.background-overlay {
+    position: fixed;
+    inset: 0;
 
-  width: 520px;
-  height: 520px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 71, 126, 0.72),
+        rgba(90, 20, 80, 0.55)
+    );
 
-  border-radius: 50%;
-
-  filter: blur(100px);
-
-  opacity: 0.55;
-
-  animation: gradientMove 14s ease-in-out infinite alternate;
+    z-index: -2;
 }
 
-.gradient-1 {
-  top: -260px;
-  left: -180px;
+/* ==============================
+   LOADING
+============================== */
 
-  background: var(--pink-light);
+#preloader {
+    position: fixed;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        #ff477e,
+        #ff9bb8
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    z-index: 9999;
+
+    transition: opacity .5s ease;
 }
 
-.gradient-2 {
-  right: -220px;
-  bottom: -250px;
-
-  background: var(--purple-light);
-
-  animation-delay: 3s;
-}
-
-.gradient-3 {
-  top: 35%;
-  left: 40%;
-
-  width: 350px;
-  height: 350px;
-
-  background: #ffc8dd;
-
-  opacity: 0.28;
-
-  animation-delay: 6s;
-}
-
-@keyframes gradientMove {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  100% {
-    transform: translate(90px, 60px) scale(1.2);
-  }
-}
-
-/* =========================================
-   NOISE
-========================================= */
-
-.noise {
-  position: absolute;
-
-  inset: 0;
-
-  opacity: 0.025;
-
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* =========================================
-   FLOATING HEARTS
-========================================= */
-
-.floating-hearts {
-  position: fixed;
-
-  inset: 0;
-
-  overflow: hidden;
-
-  pointer-events: none;
-
-  z-index: -1;
-}
-
-.floating-hearts span {
-  position: absolute;
-
-  bottom: -60px;
-
-  color: rgba(255, 255, 255, 0.65);
-
-  font-size: 30px;
-
-  animation: floatHeart 11s linear infinite;
-
-  opacity: 0;
-}
-
-.floating-hearts span:nth-child(1) {
-  left: 7%;
-}
-
-.floating-hearts span:nth-child(2) {
-  left: 20%;
-  animation-delay: 3s;
-}
-
-.floating-hearts span:nth-child(3) {
-  left: 37%;
-  animation-delay: 6s;
-}
-
-.floating-hearts span:nth-child(4) {
-  left: 53%;
-  animation-delay: 1s;
-}
-
-.floating-hearts span:nth-child(5) {
-  left: 68%;
-  animation-delay: 4s;
-}
-
-.floating-hearts span:nth-child(6) {
-  left: 82%;
-  animation-delay: 7s;
-}
-
-.floating-hearts span:nth-child(7) {
-  left: 94%;
-  animation-delay: 2s;
-}
-
-@keyframes floatHeart {
-  0% {
-    transform: translateY(0) scale(0.5) rotate(0);
-
-    opacity: 0;
-  }
-
-  15% {
-    opacity: 0.45;
-  }
-
-  100% {
-    transform: translateY(-115vh) scale(1.2) rotate(360deg);
-
-    opacity: 0;
-  }
-}
-
-/* =========================================
-   PAGE
-========================================= */
-
-.page {
-  min-height: 100vh;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  padding: 24px;
-}
-
-/* =========================================
-   CARD
-========================================= */
-
-.card {
-  width: min(520px, 100%);
-
-  padding: 30px;
-
-  text-align: center;
-
-  border: 1px solid var(--border);
-
-  border-radius: 30px;
-
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.7),
-    rgba(255, 255, 255, 0.38)
-  );
-
-  box-shadow: var(--shadow);
-
-  backdrop-filter: blur(25px);
-
-  -webkit-backdrop-filter: blur(25px);
-
-  animation: cardIn 0.7s ease;
-}
-
-@keyframes cardIn {
-  from {
-    opacity: 0;
-
-    transform: translateY(25px) scale(0.96);
-  }
-
-  to {
-    opacity: 1;
-
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* =========================================
-   TOP BADGE
-========================================= */
-
-.top-badge,
-.success-top {
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 8px;
-
-  margin-bottom: 20px;
-
-  padding: 8px 15px;
-
-  border-radius: 100px;
-
-  color: var(--pink);
-
-  background: rgba(255, 255, 255, 0.6);
-
-  border: 1px solid rgba(255, 255, 255, 0.8);
-
-  font-size: 12px;
-
-  font-weight: 600;
-}
-
-.badge-dot {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-
-  background: var(--pink);
-
-  animation: dotPulse 1.5s infinite;
-}
-
-@keyframes dotPulse {
-  50% {
-    transform: scale(1.5);
-    opacity: 0.5;
-  }
-}
-
-/* =========================================
-   VIDEO
-========================================= */
-
-.video-wrapper {
-  position: relative;
-
-  width: 100%;
-
-  aspect-ratio: 16 / 9;
-
-  overflow: hidden;
-
-  margin-bottom: 22px;
-
-  border-radius: 22px;
-
-  background: linear-gradient(135deg, var(--pink-soft), var(--purple-soft));
-
-  border: 5px solid rgba(255, 255, 255, 0.7);
-
-  box-shadow: 0 18px 45px rgba(113, 76, 130, 0.18);
-}
-
-.main-video,
-.result-video {
-  width: 100%;
-  height: 100%;
-
-  display: block;
-
-  object-fit: cover;
-}
-
-/* =========================================
-   VIDEO OVERLAY
-========================================= */
-
-.video-overlay {
-  position: absolute;
-
-  inset: 0;
-
-  pointer-events: none;
-}
-
-.sound-button {
-  position: absolute;
-
-  right: 12px;
-  bottom: 12px;
-
-  width: 42px;
-  height: 42px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid rgba(255, 255, 255, 0.75);
-
-  border-radius: 50%;
-
-  background: rgba(255, 255, 255, 0.72);
-
-  backdrop-filter: blur(10px);
-
-  font-size: 17px;
-
-  cursor: pointer;
-
-  pointer-events: auto;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-}
-
-.sound-button:hover {
-  transform: scale(1.08);
-
-  background: white;
-}
-
-.sound-button:active {
-  transform: scale(0.92);
-}
-
-/* =========================================
-   HEART
-========================================= */
-
-.heart-wrapper {
-  height: 45px;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-}
-
-.heart {
-  color: var(--pink);
-
-  font-size: 38px;
-
-  filter: drop-shadow(0 7px 15px rgba(255, 92, 147, 0.3));
-
-  animation: heartbeat 1.15s infinite;
-}
-
-@keyframes heartbeat {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.2);
-  }
-}
-
-/* =========================================
-   TEXT
-========================================= */
-
-.eyebrow {
-  margin-top: 4px;
-
-  color: var(--muted);
-
-  font-family: "Quicksand", "Kantumruy Pro", sans-serif;
-
-  font-size: 12px;
-
-  font-weight: 700;
-
-  letter-spacing: 1px;
-
-  text-transform: uppercase;
-}
-
-h1 {
-  margin-top: 8px;
-
-  font-size: clamp(2rem, 6vw, 3rem);
-
-  line-height: 1.3;
-
-  font-weight: 700;
-
-  background: linear-gradient(135deg, #352438, #704e83);
-
-  -webkit-background-clip: text;
-
-  background-clip: text;
-
-  -webkit-text-fill-color: transparent;
-}
-
-h2 {
-  margin-top: 7px;
-
-  color: var(--pink);
-
-  font-family: "Quicksand", "Kantumruy Pro", sans-serif;
-
-  font-size: 18px;
-
-  font-weight: 700;
-}
-
-.description {
-  margin-top: 14px;
-
-  color: var(--muted);
-
-  font-size: 14px;
-
-  line-height: 1.8;
-}
-
-/* =========================================
-   ACTIONS
-========================================= */
-
-.actions {
-  min-height: 70px;
-
-  margin-top: 23px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 14px;
-}
-
-/* =========================================
-   BUTTON
-========================================= */
-
-.button {
-  min-width: 125px;
-
-  padding: 13px 20px;
-
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  gap: 8px;
-
-  border: none;
-
-  border-radius: 100px;
-
-  font-family: "Kantumruy Pro", sans-serif;
-
-  font-size: 14px;
-
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-/* =========================================
-   YES
-========================================= */
-
-.button-yes {
-  color: white;
-
-  background: linear-gradient(135deg, var(--pink), #ff79a8);
-
-  box-shadow: 0 12px 30px rgba(255, 92, 147, 0.3);
-}
-
-.button-yes:hover {
-  transform: translateY(-3px) scale(1.03);
-
-  box-shadow: 0 18px 38px rgba(255, 92, 147, 0.42);
-}
-
-/* =========================================
-   NO
-========================================= */
-
-.button-no {
-  color: #66576b;
-
-  background: rgba(255, 255, 255, 0.72);
-
-  border: 1px solid rgba(255, 255, 255, 0.9);
-
-  box-shadow: 0 8px 20px rgba(80, 50, 90, 0.08);
-}
-
-.button-no:hover {
-  background: white;
-
-  transform: translateY(-2px);
-}
-
-/* =========================================
-   HINT
-========================================= */
-
-.hint {
-  margin-top: 8px;
-
-  color: var(--muted);
-
-  font-size: 11px;
-
-  opacity: 0.7;
-}
-
-/* =========================================
-   TINY HEARTS
-========================================= */
-
-.tiny-hearts {
-  margin-top: 15px;
-
-  display: flex;
-
-  justify-content: center;
-
-  gap: 14px;
-
-  color: rgba(155, 124, 255, 0.45);
-}
-
-.tiny-hearts span {
-  animation: tinyHeart 1.7s infinite;
-}
-
-.tiny-hearts span:nth-child(2) {
-  animation-delay: 0.3s;
-}
-
-.tiny-hearts span:nth-child(3) {
-  animation-delay: 0.6s;
-}
-
-@keyframes tinyHeart {
-  50% {
-    transform: translateY(-5px) scale(1.3);
-  }
-}
-
-/* =========================================
-   SUCCESS
-========================================= */
-
-.success-card {
-  display: none;
-
-  animation: successIn 0.7s ease;
-}
-
-@keyframes successIn {
-  from {
-    opacity: 0;
-
-    transform: translateY(25px) scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-
-    transform: translateY(0) scale(1);
-  }
-}
-
-.success-video-wrapper {
-  margin-bottom: 20px;
-}
-
-.success-heart-wrapper {
-  height: 48px;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-}
-
-.success-heart {
-  color: var(--pink);
-
-  font-size: 40px;
-
-  animation: heartbeat 1s infinite;
-}
-
-/* =========================================
-   LOVE BADGE
-========================================= */
-
-.love-badge {
-  display: inline-flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  margin-top: 18px;
-
-  padding: 10px 18px;
-
-  border-radius: 100px;
-
-  color: var(--pink);
-
-  background: linear-gradient(
-    135deg,
-    rgba(255, 217, 230, 0.75),
-    rgba(232, 225, 255, 0.75)
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.8);
-
-  font-family: "Quicksand", "Kantumruy Pro", sans-serif;
-
-  font-size: 13px;
-
-  font-weight: 700;
-}
-
-/* =========================================
-   BACK BUTTON
-========================================= */
-
-.back-button {
-  margin: 20px auto 0;
-
-  padding: 10px 22px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  border: 1px solid rgba(255, 255, 255, 0.9);
-
-  border-radius: 100px;
-
-  color: #64566a;
-
-  background: rgba(255, 255, 255, 0.65);
-
-  font-family: "Kantumruy Pro", sans-serif;
-
-  font-size: 13px;
-
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-}
-
-.back-button:hover {
-  transform: translateY(-2px);
-
-  background: white;
-}
-
-.success-note {
-  margin-top: 12px;
-
-  color: var(--muted);
-
-  font-size: 10px;
-
-  opacity: 0.65;
-}
-
-/* =========================================
-   LOADER
-========================================= */
-
-.loader {
-  display: none;
-
-  position: fixed;
-
-  inset: 0;
-
-  z-index: 1000;
-
-  align-items: center;
-
-  justify-content: center;
-
-  flex-direction: column;
-
-  background: linear-gradient(
-    135deg,
-    rgba(255, 234, 242, 0.9),
-    rgba(239, 232, 255, 0.9)
-  );
-
-  backdrop-filter: blur(20px);
-}
-
-.loader-content {
-  position: relative;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  flex-direction: column;
+#preloader p {
+    color: white;
+    margin-top: 15px;
+    font-size: 16px;
 }
 
 .loader-heart {
-  color: var(--pink);
-
-  font-size: 70px;
-
-  animation: loaderHeart 1s infinite;
-
-  filter: drop-shadow(0 10px 25px rgba(255, 92, 147, 0.3));
+    font-size: 55px;
+    animation: heartbeat 1s infinite;
 }
 
-.loader-ring {
-  position: absolute;
+/* ==============================
+   MAIN CONTAINER
+============================== */
 
-  width: 105px;
-  height: 105px;
+.container {
+    min-height: 100vh;
 
-  border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-  border: 2px solid rgba(155, 124, 255, 0.15);
-
-  border-top-color: var(--purple);
-
-  animation: spin 1s linear infinite;
+    padding: 20px;
 }
 
-.loader p {
-  margin-top: 24px;
+/* ==============================
+   LOVE CARD
+============================== */
 
-  color: var(--pink);
+.love-card {
+    width: 100%;
+    max-width: 750px;
 
-  font-size: 15px;
+    padding: 50px 35px;
 
-  font-weight: 700;
+    text-align: center;
+
+    background: rgba(255, 255, 255, .90);
+
+    border: 1px solid rgba(255, 255, 255, .7);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 60px rgba(80, 0, 40, .25);
+
+    backdrop-filter: blur(15px);
+
+    animation: appear 1s ease;
 }
 
-.loader span {
-  margin-top: 5px;
+/* ==============================
+   TITLE
+============================== */
 
-  color: var(--muted);
-
-  font-size: 11px;
+.top-icon {
+    font-size: 55px;
+    animation: heartbeat 1.5s infinite;
 }
 
-@keyframes loaderHeart {
-  50% {
-    transform: scale(1.15);
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* =========================================
-   SUCCESS FLOATING HEART
-========================================= */
-
-.success-heart-float {
-  position: fixed;
-
-  bottom: -50px;
-
-  z-index: 2000;
-
-  pointer-events: none;
-
-  animation: successFloat 4s linear forwards;
-}
-
-@keyframes successFloat {
-  0% {
-    opacity: 0;
-
-    transform: translateY(0) scale(0.4);
-  }
-
-  15% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-
-    transform: translateY(-115vh) scale(1.4) rotate(360deg);
-  }
-}
-
-/* =========================================
-   CLICK HEART
-========================================= */
-
-.click-heart {
-  position: fixed;
-
-  z-index: 3000;
-
-  pointer-events: none;
-
-  font-size: 20px;
-
-  animation: clickHeart 1s ease-out forwards;
-}
-
-@keyframes clickHeart {
-  from {
-    opacity: 1;
-
-    transform: translate(-50%, -50%) scale(0.5);
-  }
-
-  to {
-    opacity: 0;
-
-    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)))
-      scale(1.5);
-  }
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 600px) {
-  .page {
-    padding: 14px;
-  }
-
-  .card {
-    padding: 22px 17px;
-
-    border-radius: 25px;
-  }
-
-  .video-wrapper {
-    border-radius: 18px;
-
-    border-width: 4px;
-  }
-
-  h1 {
-    font-size: 2rem;
-
-    line-height: 1.4;
-  }
-
-  h2 {
+.subtitle {
+    color: #e84375;
     font-size: 16px;
-  }
-
-  .description {
-    font-size: 13px;
-  }
-
-  .button {
-    min-width: 110px;
-
-    padding: 12px 15px;
-
-    font-size: 13px;
-  }
-
-  .sound-button {
-    width: 38px;
-    height: 38px;
-
-    font-size: 15px;
-  }
+    font-weight: 700;
+    margin-top: 10px;
 }
 
-/* =========================================
-   SMALL PHONE
-========================================= */
+#title {
+    font-family: 'Battambang', sans-serif;
 
-@media (max-width: 380px) {
-  .page {
-    padding: 9px;
-  }
+    font-size: 34px;
+    font-weight: 700;
 
-  .card {
-    padding: 18px 13px;
-  }
+    color: #e84375;
 
-  .top-badge {
-    font-size: 10px;
-  }
+    line-height: 1.8;
 
-  h1 {
-    font-size: 1.7rem;
-  }
+    margin: 25px 0 15px;
+}
 
-  .description {
-    font-size: 12px;
-  }
+#desc {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #777;
+}
 
-  .actions {
-    gap: 8px;
-  }
+/* ==============================
+   BUTTONS
+============================== */
 
-  .button {
-    min-width: 95px;
+.button-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    padding: 11px 12px;
+    gap: 25px;
 
-    font-size: 12px;
-  }
+    margin-top: 45px;
+
+    min-height: 65px;
+}
+
+.btn {
+    min-width: 145px;
+
+    padding: 13px 22px;
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: 'Kantumruy Pro', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all .3s ease;
+}
+
+.btn-yes {
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #ff477e,
+        #ff85a2
+    );
+
+    box-shadow: 0 8px 20px rgba(255, 71, 126, .3);
+}
+
+.btn-yes:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(255, 71, 126, .4);
+}
+
+.btn-no {
+    color: #e84375;
+    background: #fff0f4;
+    border: 2px solid #ff9bb8;
+    position: fixed;
+    z-index: 20;
+}
+
+.btn-no:hover {
+    background: #ffe1e9;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+    margin-top: 55px;
+
+    color: #d88b9e;
+    font-size: 13px;
+}
+
+/* ==============================
+   FLOATING HEARTS
+============================== */
+
+.hearts span {
+    position: fixed;
+
+    bottom: -50px;
+
+    font-size: 25px;
+
+    opacity: .7;
+
+    animation: floatHeart 12s linear infinite;
+
+    z-index: -1;
+}
+
+.hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.hearts span:nth-child(2) {
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.hearts span:nth-child(3) {
+    left: 40%;
+    animation-delay: 4s;
+}
+
+.hearts span:nth-child(4) {
+    left: 55%;
+    animation-delay: 1s;
+}
+
+.hearts span:nth-child(5) {
+    left: 70%;
+    animation-delay: 3s;
+}
+
+.hearts span:nth-child(6) {
+    left: 85%;
+    animation-delay: 5s;
+}
+
+.hearts span:nth-child(7) {
+    left: 95%;
+    animation-delay: 6s;
+}
+
+/* ==============================
+   SWEET ALERT
+============================== */
+
+.swal2-popup {
+    border-radius: 25px !important;
+    font-family: 'Kantumruy Pro', sans-serif !important;
+}
+
+.swal2-title {
+    font-family: 'Battambang', sans-serif !important;
+    color: #e84375 !important;
+}
+
+.swal2-html-container {
+    line-height: 1.9 !important;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ==============================
+   RESPONSIVE MOBILE
+============================== */
+
+@media (max-width: 576px) {
+
+    .love-card {
+        padding: 35px 18px;
+        border-radius: 22px;
+    }
+
+    .top-icon {
+        font-size: 45px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    #title {
+        font-size: 23px;
+        line-height: 1.9;
+    }
+
+    #desc {
+        font-size: 15px;
+    }
+
+    .button-area {
+        gap: 15px;
+        margin-top: 35px;
+    }
+
+    .btn {
+        min-width: 115px;
+        padding: 11px 12px;
+        font-size: 14px;
+    }
+
+    .footer {
+        margin-top: 45px;
+    }
 }
