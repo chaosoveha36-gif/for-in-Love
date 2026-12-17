@@ -1,385 +1,309 @@
 
 /* ==============================
-   GENERAL
+   WEBSITE CONFIGURATION
 ============================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+const CONFIG = {
 
-body {
-    font-family: 'Kantumruy Pro', sans-serif;
-    min-height: 100vh;
-    overflow: hidden;
-    background: #ffe4ec;
-}
+    title: "តើអ្នកព្រមទទួលសារពិសេសពីខ្ញុំទេ? 🥰",
+
+    desc: "អ្នកគឺជាមនុស្សពិសេសម្នាក់ ដែលខ្ញុំចង់ផ្ញើសារដ៏មានន័យជូន ❤️",
+
+    introTitle: "សួស្តី មនុស្សពិសេស 💗",
+
+    introDesc: "មានសារមួយចង់ប្រាប់អ្នក។ សូមចុចប៊ូតុងខាងក្រោម ដើម្បីចាប់ផ្តើម។",
+
+    introImage: "horimiya.jpg",
+
+    btnIntro: "ចាប់ផ្តើម 💕",
+
+    btnYes: "ព្រមហើយ 💗",
+
+    btnNo: "មិនទាន់ទេ 🙈",
+
+    question: "តើអ្នកចង់ប្រាប់អ្វីមកខ្ញុំទេ? 💌",
+
+    btnReply: "ផ្ញើសារ ❤️",
+
+    reply: "អ្នកពិតជាមនុស្សពិសេសសម្រាប់ខ្ញុំ ❤️",
+
+    mess: "អរគុណច្រើន! 🥰",
+
+    messDesc: "សូមឱ្យអ្នកមានស្នាមញញឹម និងសុភមង្គលជារៀងរាល់ថ្ងៃ។",
+
+    btnAccept: "អរគុណ 💗",
+
+    messLink: ""
+
+};
+
 
 /* ==============================
-   BACKGROUND VIDEO
+   INITIALIZE WEBSITE
 ============================== */
 
-.background-video {
-    position: fixed;
-    inset: 0;
+document.addEventListener("DOMContentLoaded", function () {
 
-    width: 100%;
-    height: 100%;
+    document.getElementById("title").textContent = CONFIG.title;
 
-    object-fit: cover;
-    z-index: -3;
-}
+    document.getElementById("desc").textContent = CONFIG.desc;
 
-.background-overlay {
-    position: fixed;
-    inset: 0;
+    document.getElementById("yes").textContent = CONFIG.btnYes;
 
-    background: linear-gradient(
-        135deg,
-        rgba(255, 71, 126, 0.72),
-        rgba(90, 20, 80, 0.55)
-    );
+    document.getElementById("no").textContent = CONFIG.btnNo;
 
-    z-index: -2;
-}
+    // Loading
+    setTimeout(function () {
+
+        const loader = document.getElementById("preloader");
+
+        loader.style.opacity = "0";
+
+        setTimeout(function () {
+
+            loader.style.display = "none";
+
+            firstQuestion();
+
+        }, 500);
+
+    }, 1000);
+
+    // Button events
+    setupButtons();
+
+});
+
 
 /* ==============================
-   LOADING
+   FIRST POPUP
 ============================== */
 
-#preloader {
-    position: fixed;
-    inset: 0;
+function firstQuestion() {
 
-    background: linear-gradient(
-        135deg,
-        #ff477e,
-        #ff9bb8
-    );
+    Swal.fire({
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
+        title: CONFIG.introTitle,
 
-    z-index: 9999;
+        text: CONFIG.introDesc,
 
-    transition: opacity .5s ease;
+        imageUrl: CONFIG.introImage,
+
+        imageWidth: 220,
+
+        imageHeight: 220,
+
+        imageAlt: "រូបភាពសារពិសេស",
+
+        confirmButtonText: CONFIG.btnIntro,
+
+        confirmButtonColor: "#ff477e",
+
+        allowOutsideClick: false,
+
+        customClass: {
+            popup: "love-popup"
+        }
+
+    });
+
 }
 
-#preloader p {
-    color: white;
-    margin-top: 15px;
-    font-size: 16px;
-}
-
-.loader-heart {
-    font-size: 55px;
-    animation: heartbeat 1s infinite;
-}
 
 /* ==============================
-   MAIN CONTAINER
+   BUTTON EVENTS
 ============================== */
 
-.container {
-    min-height: 100vh;
+function setupButtons() {
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    const yesButton = document.getElementById("yes");
 
-    padding: 20px;
+    const noButton = document.getElementById("no");
+
+    // Yes button
+    yesButton.addEventListener("click", function () {
+
+        showQuestion();
+
+    });
+
+    // No button - Desktop
+    noButton.addEventListener("mouseenter", function () {
+
+        moveButton();
+
+    });
+
+    // No button - Mobile
+    noButton.addEventListener("touchstart", function (event) {
+
+        event.preventDefault();
+
+        moveButton();
+
+    }, { passive: false });
+
+    // No button - Click
+    noButton.addEventListener("click", function () {
+
+        moveButton();
+
+    });
+
 }
+
 
 /* ==============================
-   LOVE CARD
+   MOVE NO BUTTON
 ============================== */
 
-.love-card {
-    width: 100%;
-    max-width: 750px;
+function moveButton() {
 
-    padding: 50px 35px;
+    const noButton = document.getElementById("no");
 
-    text-align: center;
+    const padding = 15;
 
-    background: rgba(255, 255, 255, .90);
+    const maxX = window.innerWidth - noButton.offsetWidth - padding;
 
-    border: 1px solid rgba(255, 255, 255, .7);
+    const maxY = window.innerHeight - noButton.offsetHeight - padding;
 
-    border-radius: 30px;
+    const x = Math.max(padding, Math.random() * maxX);
 
-    box-shadow:
-        0 20px 60px rgba(80, 0, 40, .25);
+    const y = Math.max(padding, Math.random() * maxY);
 
-    backdrop-filter: blur(15px);
+    noButton.style.left = x + "px";
 
-    animation: appear 1s ease;
+    noButton.style.top = y + "px";
+
 }
+
 
 /* ==============================
-   TITLE
+   SHOW QUESTION
 ============================== */
 
-.top-icon {
-    font-size: 55px;
-    animation: heartbeat 1.5s infinite;
+function showQuestion() {
+
+    Swal.fire({
+
+        title: CONFIG.question,
+
+        input: "text",
+
+        inputPlaceholder: "សរសេរសាររបស់អ្នកនៅទីនេះ...",
+
+        inputAttributes: {
+            maxlength: 300
+        },
+
+        showCancelButton: true,
+
+        confirmButtonText: CONFIG.btnReply,
+
+        cancelButtonText: "បិទ",
+
+        confirmButtonColor: "#ff477e",
+
+        cancelButtonColor: "#999",
+
+        width: 600,
+
+        inputValidator: function (value) {
+
+            if (!value || !value.trim()) {
+
+                return "សូមសរសេរសារមុននឹងបន្ត ❤️";
+
+            }
+
+        }
+
+    }).then(function (result) {
+
+        if (result.isConfirmed) {
+
+            showFinalMessage(result.value);
+
+        }
+
+    });
+
 }
 
-.subtitle {
-    color: #e84375;
-    font-size: 16px;
-    font-weight: 700;
-    margin-top: 10px;
-}
-
-#title {
-    font-family: 'Battambang', sans-serif;
-
-    font-size: 34px;
-    font-weight: 700;
-
-    color: #e84375;
-
-    line-height: 1.8;
-
-    margin: 25px 0 15px;
-}
-
-#desc {
-    font-size: 18px;
-    line-height: 1.9;
-    color: #777;
-}
 
 /* ==============================
-   BUTTONS
+   ESCAPE HTML
 ============================== */
 
-.button-area {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+function escapeHTML(value) {
 
-    gap: 25px;
+    return String(value).replace(/[&<>"']/g, function (char) {
 
-    margin-top: 45px;
+        const entities = {
 
-    min-height: 65px;
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+
+        };
+
+        return entities[char];
+
+    });
+
 }
 
-.btn {
-    min-width: 145px;
-
-    padding: 13px 22px;
-
-    border: none;
-    border-radius: 50px;
-
-    font-family: 'Kantumruy Pro', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition: all .3s ease;
-}
-
-.btn-yes {
-    color: white;
-
-    background: linear-gradient(
-        135deg,
-        #ff477e,
-        #ff85a2
-    );
-
-    box-shadow: 0 8px 20px rgba(255, 71, 126, .3);
-}
-
-.btn-yes:hover {
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 12px 25px rgba(255, 71, 126, .4);
-}
-
-.btn-no {
-    color: #e84375;
-    background: #fff0f4;
-    border: 2px solid #ff9bb8;
-    position: fixed;
-    z-index: 20;
-}
-
-.btn-no:hover {
-    background: #ffe1e9;
-}
 
 /* ==============================
-   FOOTER
+   FINAL MESSAGE
 ============================== */
 
-.footer {
-    margin-top: 55px;
+function showFinalMessage(userMessage) {
 
-    color: #d88b9e;
-    font-size: 13px;
-}
+    Swal.fire({
 
-/* ==============================
-   FLOATING HEARTS
-============================== */
+        title: CONFIG.mess,
 
-.hearts span {
-    position: fixed;
+        html: `
+            <div style="line-height:2;">
 
-    bottom: -50px;
+                <p>${escapeHTML(CONFIG.messDesc)}</p>
 
-    font-size: 25px;
+                <p style="color:#ff477e;font-weight:bold;">
+                    ${escapeHTML(CONFIG.reply)}
+                </p>
 
-    opacity: .7;
+                <hr>
 
-    animation: floatHeart 12s linear infinite;
+                <p>សាររបស់អ្នក៖</p>
 
-    z-index: -1;
-}
+                <p style="color:#e84375;">
+                    ${escapeHTML(userMessage)}
+                </p>
 
-.hearts span:nth-child(1) {
-    left: 10%;
-    animation-delay: 0s;
-}
+                <div style="font-size:45px;margin-top:15px;">
+                    💗 🥰 💖
+                </div>
 
-.hearts span:nth-child(2) {
-    left: 25%;
-    animation-delay: 2s;
-}
+            </div>
+        `,
 
-.hearts span:nth-child(3) {
-    left: 40%;
-    animation-delay: 4s;
-}
+        confirmButtonText: CONFIG.btnAccept,
 
-.hearts span:nth-child(4) {
-    left: 55%;
-    animation-delay: 1s;
-}
+        confirmButtonColor: "#ff477e",
 
-.hearts span:nth-child(5) {
-    left: 70%;
-    animation-delay: 3s;
-}
+        width: 600
 
-.hearts span:nth-child(6) {
-    left: 85%;
-    animation-delay: 5s;
-}
+    }).then(function () {
 
-.hearts span:nth-child(7) {
-    left: 95%;
-    animation-delay: 6s;
-}
+        if (CONFIG.messLink) {
 
-/* ==============================
-   SWEET ALERT
-============================== */
+            window.location.href = CONFIG.messLink;
 
-.swal2-popup {
-    border-radius: 25px !important;
-    font-family: 'Kantumruy Pro', sans-serif !important;
-}
+        }
 
-.swal2-title {
-    font-family: 'Battambang', sans-serif !important;
-    color: #e84375 !important;
-}
+    });
 
-.swal2-html-container {
-    line-height: 1.9 !important;
-}
-
-/* ==============================
-   ANIMATIONS
-============================== */
-
-@keyframes heartbeat {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.2);
-    }
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes floatHeart {
-    0% {
-        transform: translateY(0) rotate(0);
-        opacity: 0;
-    }
-
-    20% {
-        opacity: .7;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-/* ==============================
-   RESPONSIVE MOBILE
-============================== */
-
-@media (max-width: 576px) {
-
-    .love-card {
-        padding: 35px 18px;
-        border-radius: 22px;
-    }
-
-    .top-icon {
-        font-size: 45px;
-    }
-
-    .subtitle {
-        font-size: 13px;
-    }
-
-    #title {
-        font-size: 23px;
-        line-height: 1.9;
-    }
-
-    #desc {
-        font-size: 15px;
-    }
-
-    .button-area {
-        gap: 15px;
-        margin-top: 35px;
-    }
-
-    .btn {
-        min-width: 115px;
-        padding: 11px 12px;
-        font-size: 14px;
-    }
-
-    .footer {
-        margin-top: 45px;
-    }
 }
